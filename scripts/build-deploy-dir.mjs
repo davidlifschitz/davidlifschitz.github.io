@@ -34,6 +34,7 @@ const EXCLUDED = [
   'README.md',
   'scripts/lib',
   'scripts/validate-site.mjs',
+  'scripts/verify-environments.mjs',
   'scripts/update-loc-history.mjs',
   'scripts/ecosystem-repos.mjs',
   'scripts/sync-shortcutforge.mjs',

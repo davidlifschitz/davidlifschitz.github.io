@@ -27,7 +27,7 @@ test('the deploy build excludes repo-only files', () => {
   const result = build(target);
   assert.equal(result.ok, true, result.stderr);
 
-  for (const excluded of ['package.json', 'package-lock.json', 'README.md', 'CLAUDE.md', 'docs', 'tests']) {
+  for (const excluded of ['package.json', 'package-lock.json', 'README.md', 'CLAUDE.md', 'docs', 'tests', 'scripts/verify-environments.mjs']) {
     assert.equal(
       fs.existsSync(path.join(target, excluded)),
       false,
