@@ -119,7 +119,10 @@ function walk(dir, relativeBase = '') {
       if (/^(?:[a-z]+:|\/\/|#|data:|mailto:|tel:)/i.test(ref)) continue;
       const clean = ref.split(/[?#]/)[0];
       if (!clean) continue;
-      const absoluteTarget = path.join(TARGET, path.join(base, clean));
+      // A leading slash is site-root-relative, not relative to the page.
+      const absoluteTarget = clean.startsWith('/')
+        ? path.join(TARGET, clean)
+        : path.join(TARGET, path.join(base, clean));
       if (fs.existsSync(absoluteTarget)) continue;
       if (clean.endsWith('/') && fs.existsSync(path.join(absoluteTarget, 'index.html'))) continue;
       if (!path.extname(absoluteTarget) && fs.existsSync(path.join(absoluteTarget, 'index.html'))) continue;
