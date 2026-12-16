@@ -96,7 +96,7 @@ davidlifschitz/ShortcutForge (web branch)
 This deploy copy is synced into:
 
 ```text
-davidlifschitz.github.io/shortcutforge/
+davidplifschitz.com/shortcutforge/
 ```
 
 Manual or workflow sync:
@@ -110,7 +110,7 @@ GitHub Actions: `.github/workflows/sync-shortcutforge.yml` (`workflow_dispatch`)
 Expected public URL after the sync workflow succeeds:
 
 ```text
-https://davidlifschitz.github.io/shortcutforge/
+https://davidplifschitz.com/shortcutforge/
 ```
 
 ## Configuration

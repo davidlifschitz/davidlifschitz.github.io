@@ -1,6 +1,17 @@
 # David Lifschitz
 
-Personal landing page and public storefront for GitHub Pages — static HTML/CSS/JS, no build step.
+Personal landing page and public storefront — static HTML/CSS/JS, no build step.
+
+## Environments
+
+| Environment | URL | Source | Hosted by |
+| --- | --- | --- | --- |
+| Production | https://davidplifschitz.com | `main` | Cloudflare Pages (project `davidlifschitz`) |
+| UAT | https://davidlifschitz.github.io | `uat` | GitHub Pages |
+
+`main` is production. `uat` is the staging branch published by GitHub Pages; GitHub Pages is configured to build from `uat` only. Preview deployments for any other branch land on `<branch>.davidlifschitz.pages.dev`.
+
+Canonical URLs, `sitemap.xml`, and `robots.txt` point at the production domain.
 
 ## Local preview
 
@@ -35,9 +46,23 @@ Open [http://localhost:8080](http://localhost:8080).
 | `hyperframes/projects-reel/index.html` | Hyperframes composition embedded on the homepage |
 | `robots.txt` | Crawler rules; points to sitemap |
 | `sitemap.xml` | Canonical URL list for search engines |
-| `404.html` | GitHub Pages not-found page |
+| `404.html` | Not-found page |
 
 Shared chrome: `scripts/site-nav.js`, `styles/site.css`.
+
+## Deploy
+
+Production deploys automatically on every push to `main` via
+`.github/workflows/deploy-cloudflare-pages.yml`. To deploy by hand:
+
+```bash
+scripts/deploy-cloudflare-pages.sh main
+```
+
+`scripts/build-deploy-dir.mjs` builds `.deploy-dist/` with the repo-only files
+(docs, tests, automation scripts) filtered out, then fails the build if any local
+href/src in the built HTML does not resolve. `wrangler pages deploy` does not
+honor `.assetsignore` on this path, so the filtering lives in the build script.
 
 ## Ecosystem dashboard
 

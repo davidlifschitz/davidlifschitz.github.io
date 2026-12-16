@@ -11,7 +11,7 @@ const CSS_PATH = path.join(ROOT, 'styles', 'home.css');
 const OG_PATH = path.join(ROOT, 'assets', 'og.png');
 const DEMOS_DIR = path.join(ROOT, 'assets', 'demos');
 
-const SITE = 'https://davidlifschitz.github.io/';
+const SITE = 'https://davidplifschitz.com/';
 const TITLE = 'David Lifschitz | AI engineer building agent systems';
 const POSITIONING = 'Multi-agent pipelines, tools, and products, running live today. Looking for an AI engineering role.';
 const EMAIL = 'mailto:david.p.lifschitz@gmail.com';

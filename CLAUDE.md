@@ -28,7 +28,14 @@ Open [http://localhost:8080](http://localhost:8080).
 
 ## Architecture
 
-Static GitHub Pages site — raw HTML/CSS/JS, no framework, no SSG.
+Static site — raw HTML/CSS/JS, no framework, no SSG.
+
+**Environments:**
+- Production: https://davidplifschitz.com — Cloudflare Pages project `davidlifschitz`, deployed from `main`
+- UAT: https://davidlifschitz.github.io — GitHub Pages, built from the `uat` branch
+- Preview: `<branch>.davidlifschitz.pages.dev` for any other branch
+
+GitHub Pages publishes the `uat` branch only, so `davidlifschitz.github.io` is the staging environment. Canonical URLs, `sitemap.xml`, and `robots.txt` point at the production domain.
 
 **Pages:**
 
@@ -47,7 +54,7 @@ Static GitHub Pages site — raw HTML/CSS/JS, no framework, no SSG.
 - `hyperframes/projects-reel/index.html` — Hyperframes composition; no longer embedded on the homepage (kept for reference), not a standalone nav target
 - `robots.txt` — crawler rules; references sitemap URL
 - `sitemap.xml` — canonical public URLs
-- `404.html` — GitHub Pages not-found page
+- `404.html` — not-found page
 
 Shared site chrome: `scripts/site-nav.js`, `styles/site.css`. Space mode is intentionally homepage-only; other pages use `site-nav.js` without a space toggle.
 
@@ -64,6 +71,11 @@ Shared site chrome: `scripts/site-nav.js`, `styles/site.css`. Space mode is inte
 
 **Docs:**
 - `docs/` contains planning docs (ECOSYSTEM_PLAN.md, DASHBOARD_REDESIGN_SPEC.md, etc.) — useful for intent behind features but not authoritative on current state
+
+**Deploy:**
+- `scripts/build-deploy-dir.mjs` — builds `.deploy-dist/` (repo-only files filtered out) and verifies local href/src references resolve; `wrangler pages deploy` does not honor `.assetsignore` here
+- `scripts/deploy-cloudflare-pages.sh` — manual deploy wrapper around `wrangler pages deploy`
+- `.github/workflows/deploy-cloudflare-pages.yml` — production deploy on push to `main`; needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets
 
 ## Data Update
 

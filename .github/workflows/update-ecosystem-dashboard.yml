@@ -33,10 +33,21 @@ jobs:
           git add data/loc-history.json
           if git diff --cached --quiet; then
             echo "No dashboard data changes to commit"
-            exit 0
+          else
+            git commit -m "Update ecosystem dashboard data"
           fi
-          git commit -m "Update ecosystem dashboard data"
-          git push
+          git push origin HEAD:main
+
+      - name: Sync the data update to the UAT branch
+        # GitHub Pages publishes the `uat` branch, so the staging site has to get
+        # the same data refresh. This only fast-forwards; if `uat` has diverged
+        # the push is rejected and the branch is left untouched.
+        run: |
+          if git push origin HEAD:uat; then
+            echo "UAT branch fast-forwarded with the data update"
+          else
+            echo "UAT branch has diverged from main; skipping sync to avoid clobbering it"
+          fi
 
       - name: Validate site after data update
         run: node scripts/validate-site.mjs

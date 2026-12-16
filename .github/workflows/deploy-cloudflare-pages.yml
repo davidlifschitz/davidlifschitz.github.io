@@ -1,0 +1,48 @@
+name: Deploy production to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://davidplifschitz.com
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate site
+        run: |
+          node scripts/validate-site.mjs
+          npm test
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node scripts/build-deploy-dir.mjs .deploy-dist
+          npx --yes wrangler@4 pages deploy .deploy-dist \
+            --project-name=davidlifschitz \
+            --branch=main \
+            --commit-hash="${GITHUB_SHA}" \
+            --commit-message="${GITHUB_SHA}" \
+            --commit-dirty=false
+
