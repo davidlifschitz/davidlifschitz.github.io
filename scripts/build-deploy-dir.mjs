@@ -29,6 +29,7 @@ const EXCLUDED = [
   'tests',
   'node_modules',
   'package.json',
+  'package-lock.json',
   'CLAUDE.md',
   'README.md',
   'scripts/lib',
