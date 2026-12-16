@@ -64,6 +64,31 @@ scripts/deploy-cloudflare-pages.sh main
 href/src in the built HTML does not resolve. `wrangler pages deploy` does not
 honor `.assetsignore` on this path, so the filtering lives in the build script.
 
+The production deploy needs two repo secrets:
+
+| Secret | Value |
+| --- | --- |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID (already set) |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with `Cloudflare Pages: Edit` on this account |
+
+Without `CLOUDFLARE_API_TOKEN` the workflow logs a warning and skips the
+deploy instead of failing the build. A token can be created at
+<https://dash.cloudflare.com/profile/api-tokens> using the **Edit Cloudflare
+Workers** template. The Wrangler OAuth token (`wrangler login`) cannot be used
+for CI: it expires, and the `cloudflared` cert token cannot mint API tokens.
+
+## Verify the environments
+
+One command checks both environments end to end:
+
+```bash
+npm run verify:environments
+```
+
+It asserts that production and UAT return 200, that both carry the production
+canonical URL, that GitHub Pages builds from `uat`, and that the live UAT body
+matches the `uat` branch tip.
+
 ## Ecosystem dashboard
 
 The dashboard at `dashboard.html` tracks daily lines changed per repo (`data/loc-history.json`).
