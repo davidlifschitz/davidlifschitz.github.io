@@ -27,6 +27,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
 
       - name: Validate site
         run: |
@@ -52,7 +56,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           node scripts/build-deploy-dir.mjs .deploy-dist
-          npx --yes wrangler@4 pages deploy .deploy-dist \
+          ./node_modules/.bin/wrangler pages deploy .deploy-dist \
             --project-name=davidlifschitz \
             --branch=main \
             --commit-hash="${GITHUB_SHA}" \

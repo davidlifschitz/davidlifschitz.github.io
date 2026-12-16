@@ -16,7 +16,10 @@ BRANCH="${1:-$(git rev-parse --abbrev-ref HEAD)}"
 PROJECT="${CLOUDFLARE_PAGES_PROJECT:-davidlifschitz}"
 DIST_DIR="${CLOUDFLARE_PAGES_DIST:-$REPO_ROOT/.deploy-dist}"
 
-if command -v wrangler >/dev/null 2>&1; then
+if [[ -x "$REPO_ROOT/node_modules/.bin/wrangler" ]]; then
+  # Pinned devDependency: deterministic version, no npx fetch on every run.
+  WRANGLER=("$REPO_ROOT/node_modules/.bin/wrangler")
+elif command -v wrangler >/dev/null 2>&1; then
   WRANGLER=(wrangler)
 else
   WRANGLER=(npx --yes wrangler@4)
